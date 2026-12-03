@@ -1,0 +1,8 @@
+[package]
+name = "rats-input"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.92"
+description = "Entrada normalizada e atalhos para aplicações rats"
+repository = "https://github.com/Rats-Software-Nest/rats-input"
+publish = false
