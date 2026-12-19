@@ -79,7 +79,16 @@ pub enum Event {
         columns: u16,
         rows: u16,
     },
+    /// Texto confirmado, preservando a capitalização e todos os caracteres.
+    Text(String),
+    /// Composição IME em andamento e intervalo de seleção em bytes.
+    Composition {
+        text: String,
+        cursor: Option<(usize, usize)>,
+    },
     Paste(String),
+    ClipboardError(String),
+    DroppedFile(std::path::PathBuf),
     Focus(bool),
     Close,
 }
