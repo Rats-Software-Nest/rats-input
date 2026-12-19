@@ -26,4 +26,19 @@ jobs:
       - run: cargo +stable check --locked --jobs 5
       - run: cargo +stable clippy --locked --jobs 5 --all-targets --all-features -- -D warnings
       - run: cargo +stable test --locked --jobs 5 --all-features
+      - run: cargo +stable test --locked --jobs 5 --no-default-features
       - run: cargo +stable doc --locked --jobs 5 --no-deps
+  msrv:
+    name: msrv (Rust 1.92)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: rats-input
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: rats-input
+          persist-credentials: false
+      - run: rustup toolchain install 1.92 --profile minimal
+      - run: cargo +1.92 check --locked --jobs 5 --all-targets --all-features
+      - run: cargo +1.92 test --locked --jobs 5 --all-features
