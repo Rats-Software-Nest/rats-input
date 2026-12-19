@@ -8,6 +8,11 @@
   `Event::DroppedFile`.
 - Adiciona testes de texto Unicode, composição, colagem e erro de clipboard.
 - Valida o crate com Rust 1.92 no CI, além do Rust estável.
+- Adiciona `Router` (pilha de contextos com camadas modais e sequências com
+  tempo limite), `Shortcut`, `Bindings::from_shortcuts` e `Bindings::entries`.
+- Adiciona `FromStr` e `Display` para `Chord`, com `InvalidChord`. Teclas de um
+  caractere preservam a capitalização e teclas de função vão de F1 a F24.
+- Adiciona a feature opcional `serde`.
 
 ## 0.1.0
 

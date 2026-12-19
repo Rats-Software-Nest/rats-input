@@ -16,8 +16,24 @@ sequências e sua configuração.
 - `Event::DroppedFile`, `Event::Mouse`, `Event::Resize`, `Event::Focus` e
   `Event::Close`.
 
+## Atalhos
+
 `Bindings` registra sequências de `Chord` por contexto e rejeita sequências
-vazias, duplicadas ou que sejam prefixo de outra.
+vazias, duplicadas ou que sejam prefixo de outra. `Bindings::entries` lista os
+atalhos de um contexto e `Bindings::from_shortcuts` monta a tabela a partir de
+registros `Shortcut`, inteira ou nenhuma.
+
+`Chord` implementa `FromStr` e `Display` com nomes como `Ctrl+Shift+x`,
+`Alt+Plus`, `F12`, `Esc` e `Space`. Teclas de um caractere preservam a
+capitalização (`Shift+X` vira `Key::Char('X')`).
+
+`Router` empilha contextos (global, painéis e modais), resolve sequências com
+tempo limite e lista os atalhos efetivamente disponíveis para a ajuda.
+
+## Features
+
+- `serde`: serializa `Chord` como nome e `Shortcut` como registro de
+  configuração. Desativada por padrão.
 
 ## Desenvolvimento
 

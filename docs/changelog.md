@@ -6,6 +6,8 @@
 - Índices de `cursor` em bytes, sempre em fronteiras UTF-8 de `text`.
 - Testes de texto Unicode, composição, colagem e erro de clipboard.
 - CI com Rust 1.92 e Rust estável.
+- `Router`, `Shortcut`, `Bindings::from_shortcuts`, `Bindings::entries`.
+- `FromStr` e `Display` para `Chord`; feature opcional `serde`.
 
 ## 0.1.0
 
