@@ -2,6 +2,11 @@
 
 use std::collections::HashMap;
 
+mod routing;
+mod shortcut;
+pub use routing::{Route, Router};
+pub use shortcut::{InvalidChord, Shortcut};
+
 /// Teclas lógicas comuns aos backends.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Key {
@@ -150,6 +155,16 @@ impl<T> Bindings<T> {
         }
         entries.insert(keys, action);
         Ok(())
+    }
+
+    /// Enumera os atalhos de um contexto, em ordem arbitrária, para ajuda e
+    /// descoberta de comandos.
+    pub fn entries(&self, context: &str) -> impl Iterator<Item = (&[Chord], &T)> {
+        self.0
+            .get(context)
+            .into_iter()
+            .flatten()
+            .map(|(keys, action)| (keys.as_slice(), action))
     }
 
     pub fn resolve(&self, context: &str, keys: &[Chord]) -> Match<'_, T> {

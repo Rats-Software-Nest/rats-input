@@ -26,6 +26,7 @@ jobs:
       - run: cargo +stable check --locked --jobs 5
       - run: cargo +stable clippy --locked --jobs 5 --all-targets --all-features -- -D warnings
       - run: cargo +stable test --locked --jobs 5 --all-features
+      - run: cargo +stable test --locked --jobs 5 --no-default-features
       - run: cargo +stable doc --locked --jobs 5 --no-deps
   msrv:
     name: msrv (Rust 1.92)

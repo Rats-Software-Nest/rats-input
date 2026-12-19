@@ -31,3 +31,24 @@
 sequências vazias, duplicadas ou que sejam prefixo de outra, com
 `BindingError`. `resolve` devolve `Match::Action`, `Match::Prefix` ou
 `Match::None`.
+
+## Nomes de combinações
+
+`Chord` implementa `FromStr` e `Display`. Modificadores (`Ctrl`, `Alt`,
+`Shift`, `Super`) e nomes de teclas (`Esc`, `Enter`, `Tab`, `Backspace`,
+`Delete`, `Insert`, setas, `Home`, `End`, `PageUp`, `PageDown`, `Space`,
+`Plus`, `F1` a `F24`) não diferenciam maiúsculas. Uma tecla de um caractere
+preserva a capitalização. Nomes inválidos devolvem `InvalidChord`.
+
+## Roteamento por contexto
+
+`Router::new(global, timeout)` cria a pilha com o contexto global. `push`
+abre uma camada, opcionalmente modal, e `pop` fecha a última. `route`
+devolve `Route::Command`, `Route::Pending`, `Route::Modal` ou
+`Route::Unhandled`. `active_shortcuts` lista os atalhos disponíveis, sem os
+que estão ocultos por camadas superiores.
+
+## Feature `serde`
+
+Com `serde`, `Chord` é serializado como nome (por exemplo `"Ctrl+s"`) e
+`Shortcut<T>` como registro com `context`, `keys` e `command`.
