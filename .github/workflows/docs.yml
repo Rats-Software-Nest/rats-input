@@ -25,6 +25,7 @@ jobs:
       - name: Gerar e validar Sphinx e Rustdoc
         working-directory: rats-input
         run: |
+          bash -n .github/scripts/assemble-pages.sh
           python -m pip install -r docs/requirements.txt
           sphinx-build -W --keep-going -n -b html docs docs/_build/html
           cargo +stable doc --locked --all-features --no-deps --jobs 5
@@ -35,7 +36,13 @@ jobs:
           path: rats-input/docs/_build/html/
   pages:
     needs: docs
-    if: github.event_name != 'pull_request' && vars.RATS_DOCS_PAGES == 'enabled'
+    if: >-
+      github.repository == 'Rats-Software-Nest/rats-input' &&
+      vars.RATS_DOCS_PAGES == 'enabled' &&
+      ((github.ref == 'refs/heads/develop' &&
+        (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) ||
+       (github.event_name == 'release' && !github.event.release.prerelease &&
+        startsWith(github.ref, 'refs/tags/v')))
     runs-on: ubuntu-24.04
     environment:
       name: github-pages
@@ -59,27 +66,13 @@ jobs:
           python-version: '3.12'
       - name: Gerar documentação de desenvolvimento e versões oficiais
         working-directory: rats-input
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          publish="$RUNNER_TEMP/rats-pages"
-          mkdir -p "$publish"
-          printf '<!doctype html><meta charset="utf-8"><title>rats-input</title><h1>rats-input</h1><ul>\n' > "$publish/index.html"
-          build_docs() {
-            git checkout -q --detach "$1"
-            [[ -f docs/conf.py ]] || return 0
-            python -m pip install -r docs/requirements.txt
-            sphinx-build -W --keep-going -n -b html docs "$publish/$2"
-            cargo +stable doc --locked --all-features --no-deps --jobs 5
-            cp -R target/doc "$publish/$2/rustdoc"
-            printf '<li><a href="%s/">%s</a></li>\n' "$2" "$2" >> "$publish/index.html"
-          }
-          build_docs origin/develop develop
-          if git show-ref --verify --quiet refs/remotes/origin/main; then
-            while read -r tag; do
-              [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || continue
-              build_docs "$tag" "$tag"
-            done < <(git tag --merged origin/main --sort=-version:refname)
-          fi
-          printf '</ul>\n' >> "$publish/index.html"
+          RATS_INPUT_RELEASE_TAGS="$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '.[] | select(.draft == false and .prerelease == false and .published_at != null) | .tag_name')"
+          export RATS_INPUT_RELEASE_TAGS
+          unset GH_TOKEN
+          bash .github/scripts/assemble-pages.sh "$RUNNER_TEMP/rats-pages"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ${{ runner.temp }}/rats-pages
