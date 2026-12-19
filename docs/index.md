@@ -9,5 +9,6 @@ guide/uso
 architecture/integracao
 reference/api
 development/validacao
+development/01-desbloquear-music-e-chatgpt
 changelog
 ```
