@@ -1,6 +1,6 @@
 # Mudanças
 
-## Em desenvolvimento
+## 0.1.1
 
 - Fechamento da composição IME documentado: texto vazio com `cursor: None`.
 - Índices de `cursor` em bytes, sempre em fronteiras UTF-8 de `text`.
