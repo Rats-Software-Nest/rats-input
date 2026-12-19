@@ -48,10 +48,19 @@ Nenhuma API pública mudou. As alterações são de documentação, testes e CI.
 `Event` continua sem `#[non_exhaustive]`; adotar o atributo quebraria a API e
 fica para uma versão 0.2.0, se aprovada.
 
+## Resultado
+
+- PR #6: contrato da composição, testes dos eventos, job `msrv (Rust 1.92)`
+  e documentação.
+- PR #7: atalhos configuráveis vindos do clone local (`Router`, `Shortcut`,
+  `FromStr`/`Display` de `Chord`), com capitalização preservada, teclas de
+  função de F1 a F24 e Serde como feature opcional.
+- Versão 0.1.1 promovida para a `main` e publicada como `v0.1.1`.
+
 ## Pendências
 
-- Atalhos configuráveis (`Router`, `Shortcut`, `FromStr` de `Chord`) em PR
-  próprio.
-- Promover a `develop` para a `main` e publicar a próxima tag.
 - Validar rats-music e rats-chatgpt quando runtime, widgets, terminal e wgpu
-  forem integrados.
+  forem integrados (etapas 2A, 2B e 3) e o `app_dirs` do rats-config for
+  publicado.
+- Tornar o check `msrv (Rust 1.92)` obrigatório na proteção da `develop` e da
+  `main`.

@@ -1,6 +1,6 @@
 # Histórico
 
-## Em desenvolvimento
+## 0.1.1
 
 - Documenta o fechamento da composição IME (texto vazio com `cursor: None`) e
   exige índices de cursor em fronteiras UTF-8.
